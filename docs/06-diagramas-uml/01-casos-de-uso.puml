@@ -1,0 +1,177 @@
+
+@startuml
+title YLV - Diagrama de casos de uso
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Administrador" as Admin
+actor "Almacen" as Almacen
+actor "Acopio" as Acopio
+actor "Instructor" as Instructor
+
+rectangle "Sistema YLV" {
+
+    package "Usuarios y seguridad - RF09" {
+        usecase "Iniciar sesion" as UC01
+        usecase "Gestionar usuarios" as UC02
+        usecase "Asignar roles" as UC03
+        usecase "Desactivar usuarios" as UC04
+        usecase "Consultar perfil propio" as UC05
+        usecase "Cerrar sesion" as UC06
+    }
+
+    package "Inventario - RF01 y RF02" {
+        usecase "Consultar inventario" as UC07
+        usecase "Registrar recurso" as UC08
+        usecase "Actualizar recurso" as UC09
+        usecase "Gestionar categorias" as UC10
+        usecase "Gestionar ubicaciones" as UC11
+    }
+
+    package "Ingresos - RF03" {
+        usecase "Registrar ingreso" as UC12
+        usecase "Consultar ingresos" as UC13
+    }
+
+    package "Consumos - RF04" {
+        usecase "Solicitar consumo" as UC14
+        usecase "Autorizar consumo" as UC15
+        usecase "Confirmar entrega" as UC16
+        usecase "Consultar consumos" as UC17
+    }
+
+    package "Prestamos - RF05" {
+        usecase "Solicitar prestamo" as UC18
+        usecase "Autorizar prestamo" as UC19
+        usecase "Registrar entrega" as UC20
+        usecase "Consultar prestamos" as UC21
+    }
+
+    package "Devoluciones - RF06" {
+        usecase "Registrar devolucion" as UC22
+        usecase "Verificar estado" as UC23
+        usecase "Registrar incidencia" as UC24
+        usecase "Consultar devoluciones" as UC25
+    }
+
+    package "Traslados - RF08" {
+        usecase "Autorizar traslado" as UC26
+        usecase "Ejecutar traslado" as UC27
+        usecase "Consultar traslados" as UC28
+    }
+
+    package "Trazabilidad - RF07" {
+        usecase "Consultar historial" as UC29
+    }
+
+    package "Reportes - RF10" {
+        usecase "Consultar indicadores" as UC30
+        usecase "Generar reportes" as UC31
+        usecase "Descargar reportes" as UC32
+    }
+}
+
+' Administrador
+Admin -- UC01
+Admin -- UC02
+Admin -- UC03
+Admin -- UC04
+Admin -- UC05
+Admin -- UC06
+Admin -- UC07
+Admin -- UC08
+Admin -- UC09
+Admin -- UC10
+Admin -- UC11
+Admin -- UC12
+Admin -- UC13
+Admin -- UC17
+Admin -- UC21
+Admin -- UC25
+Admin -- UC28
+Admin -- UC29
+Admin -- UC30
+Admin -- UC31
+Admin -- UC32
+
+' Almacen
+Almacen -- UC01
+Almacen -- UC05
+Almacen -- UC06
+Almacen -- UC07
+Almacen -- UC08
+Almacen -- UC09
+Almacen -- UC10
+Almacen -- UC11
+Almacen -- UC12
+Almacen -- UC13
+Almacen -- UC15
+Almacen -- UC17
+Almacen -- UC19
+Almacen -- UC21
+Almacen -- UC22
+Almacen -- UC23
+Almacen -- UC24
+Almacen -- UC25
+Almacen -- UC26
+Almacen -- UC27
+Almacen -- UC28
+Almacen -- UC29
+Almacen -- UC30
+Almacen -- UC31
+Almacen -- UC32
+
+' Acopio
+Acopio -- UC01
+Acopio -- UC05
+Acopio -- UC06
+Acopio -- UC07
+Acopio -- UC13
+Acopio -- UC16
+Acopio -- UC17
+Acopio -- UC20
+Acopio -- UC21
+Acopio -- UC22
+Acopio -- UC23
+Acopio -- UC24
+Acopio -- UC25
+Acopio -- UC27
+Acopio -- UC28
+Acopio -- UC29
+
+' Instructor
+Instructor -- UC01
+Instructor -- UC05
+Instructor -- UC06
+Instructor -- UC07
+Instructor -- UC14
+Instructor -- UC17
+Instructor -- UC18
+Instructor -- UC21
+Instructor -- UC25
+Instructor -- UC29
+
+' Relaciones entre casos de uso
+UC22 ..> UC23 : <<include>>
+UC24 ..> UC22 : <<extend>>
+
+note right of UC18
+Solicitud independiente propuesta.
+Pendiente de aprobacion y
+adaptacion del modelo de datos.
+end note
+
+note right of UC29
+Instructor: operaciones propias.
+Acopio: historial autorizado.
+end note
+
+legend bottom
+  Proyecto YLV
+  Metodologia SDD con Kiro
+  Estado: propuesta pendiente de aprobacion
+endlegend
+
+@enduml
