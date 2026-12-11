@@ -283,3 +283,7 @@ No publicar contraseñas, tokens, archivos `.env` reales ni datos personales inn
 ## 12. Conclusión
 
 YLV se organiza mediante una arquitectura de tres capas, separando presentación, lógica de negocio y persistencia. La metodología SDD complementa esta arquitectura al establecer requerimientos, especificaciones y criterios de aceptación antes de implementar el software. Esta organización favorece el mantenimiento, la trazabilidad, la calidad y el trabajo colaborativo mediante Git y GitHub.
+
+## Instalacion y configuracion
+
+Consulta la [guia de instalacion y dependencias](INSTALLATION.md) para preparar el entorno de desarrollo.
