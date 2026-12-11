@@ -1,0 +1,2 @@
+# Vibe Coding — plan de prototipado
+Workshop pp. 7–9 y 14. Prototipar pantallas aisladas con datos ficticios, sin persistencia real. Revisar navegación y formularios del documento 08 con el equipo. Para cada pantalla comprobar campos, mensajes de error, permisos visibles y estados de carga. Registrar captura y aprobación. Integrar con API únicamente después de aprobar contratos de la spec. No se han creado prototipos visuales en esta entrega.
