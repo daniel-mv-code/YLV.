@@ -1,0 +1,22 @@
+﻿
+# Seguridad
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Frontend
+node_modules/
+dist/
+build/
+
+# Backend
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Archivos temporales
+*.log
+.pytest_cache/
