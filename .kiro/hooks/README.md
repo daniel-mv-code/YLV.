@@ -1,0 +1,2 @@
+# Agent Hooks — configuración pendiente
+Crear desde la interfaz de Kiro un hook de guardado de archivos para `backend/app/routers/**/*.py` (ajustar al árbol real). Acción: revisar validaciones, autorización, errores y criterios EARS; ejecutar pruebas aisladas disponibles y reportar resultados. No modificar requisitos ni hacer commits automáticos. Si faltan pruebas, informar bloqueo. Guardar el hook generado por Kiro en esta carpeta y verificar su disparo. No se incluye un archivo ejecutable de formato no verificado. Ver docs/12-planificacion/agent-hooks.md.

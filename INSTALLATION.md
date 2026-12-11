@@ -16,9 +16,9 @@ Unificar el entorno de desarrollo del equipo YLV. El proyecto utiliza Spec-Drive
 | [Python](https://www.python.org/downloads/) | 3.12 | Elías y Mora |
 | [PostgreSQL](https://www.postgresql.org/download/) | 17 | Elías y Mora |
 | [pgAdmin 4](https://www.pgadmin.org/download/) | Estable | Elías y Mora |
-| [UV](https://docs.astral.sh/uv/getting-started/installation/) | Estable | Elías y Mora; todos si usan Spec Kit |
+| [UV](https://docs.astral.sh/uv/getting-started/installation/) | Estable | Elías y Mora (propuesto) |
 | [Postman](https://www.postman.com/downloads/) | Opcional | Todos |
-| [GitHub Spec Kit](https://github.com/github/spec-kit) | Pendiente de acordar | Equipo |
+| Kiro | Según instalación del equipo | Equipo |
 
 Instalar únicamente las herramientas necesarias para cada rol. En equipos compartidos, respetar los permisos institucionales. Verificar las instalaciones en PowerShell:
 
@@ -151,13 +151,11 @@ npm ci
 
 ## 7. Base de datos
 
-Instalar PostgreSQL y pgAdmin. El modelo, scripts `database/schema.sql` y `database/seed.sql` están pendientes de diseño. No ejecutar scripts ni migraciones hasta aprobar el modelo y confirmar la conexión a una base de desarrollo. No compartir contraseñas reales en GitHub.
+Instalar PostgreSQL y pgAdmin. La base de datos YLV fue creada en PostgreSQL 17 con 12 tablas. El archivo `database/schema.sql` contiene la estructura exportada. Los scripts `database/seed.sql` y `database/tests.sql` están pendientes de completar y verificar. No ejecutar scripts ni migraciones hasta aprobar el modelo y confirmar la conexión a una base de desarrollo. No compartir contraseñas reales en GitHub.
 
-## 8. SDD y Spec Kit
+## 8. SDD con Kiro
 
-La secuencia de trabajo será: constitución → especificaciones → plan técnico → tareas → implementación → pruebas. Los manifiestos materializan las decisiones técnicas del plan.
-
-La estructura `.specify/` actual está inspirada en Spec Kit; no implica que la herramienta esté instalada. Su instalación e inicialización se coordinarán una sola vez en el repositorio, siguiendo la documentación oficial y revisando posibles conflictos con los archivos existentes.
+Abrir la raíz del repositorio en Kiro. Revisar `.kiro/steering/` y `.kiro/specs/`. Aprobar requirements, design y tasks antes de implementar. Configurar hooks desde la interfaz siguiendo `.kiro/hooks/README.md`. No se ha verificado Kiro en ejecución.
 
 ## 9. Seguridad y control de versiones
 

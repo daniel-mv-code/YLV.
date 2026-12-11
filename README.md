@@ -36,44 +36,55 @@ La siguiente es la estructura objetivo; la existencia y contenido de todos los a
 ```text
 YLV/
 ├── .git/                         # Historial local de Git
-├── .specify/
-│   └── memory/
-│       └── constitution.md       # Principios del proyecto
-├── backend/                      # API y lógica de negocio
-├── database/                     # Diseño y scripts de datos
+├── .kiro/                        # Desarrollo guiado por especificaciones
+│   ├── steering/
+│   │   ├── product.md            # Contexto y objetivos del producto
+│   │   ├── tech.md               # Tecnologías y estándares técnicos
+│   │   └── structure.md          # Arquitectura y organización
+│   ├── specs/
+│   │   ├── 001-usuarios/
+│   │   ├── 002-inventario/
+│   │   ├── 003-ingresos/
+│   │   ├── 004-consumos/
+│   │   ├── 005-prestamos/
+│   │   ├── 006-devoluciones/
+│   │   ├── 007-traslados/
+│   │   ├── 008-trazabilidad/
+│   │   └── 009-reportes/
+│   └── hooks/
+│       └── README.md             # Guía de automatizaciones
+├── backend/                      # API REST con Python y FastAPI
+├── database/                     # Base de datos PostgreSQL
+│   ├── README.md                 # Instrucciones de base de datos
+│   ├── modelo.md                 # Modelo y relaciones
+│   ├── schema.sql                # Estructura de las 12 tablas
+│   ├── seed.sql                  # Datos iniciales
+│   └── tests.sql                 # Pruebas de base de datos
 ├── decisions/
-│   ├── clarifications.md
-│   └── technical-decisions.md
+│   ├── clarifications.md         # Aclaraciones del proyecto
+│   ├── technical-decisions.md    # Decisiones técnicas
+│   └── pendientes.md             # Decisiones pendientes
 ├── docs/
 │   ├── 00-documento-original/
 │   ├── 01-analisis/
 │   ├── 02-requerimientos/
 │   ├── 03-historias-de-usuario/
 │   ├── 04-reglas-de-negocio/
-│   ├── 05-roles-y-permisos/
+│   ├── 05-roles-permisos/
 │   ├── 06-diagramas-uml/
-│   ├── 07-modelo-de-datos/
-│   ├── 08-diseno-de-interfaces/
-│   ├── 09-trazabilidad/
-│   ├── 10-plan-de-pruebas/
-│   ├── 11-arquitectura/
+│   ├── 07-base-datos/
+│   ├── 08-arquitectura/
+│   ├── 09-diseno-de-interfaces/
+│   ├── 10-trazabilidad/
+│   ├── 11-plan-de-pruebas/
 │   └── 12-planificacion/
-├── evidencias/
-├── frontend/
-├── specs/
-│   ├── 001-usuarios/
-│   ├── 002-inventario/
-│   ├── 003-ingresos/
-│   ├── 004-consumos/
-│   ├── 005-prestamos/
-│   ├── 006-devoluciones/
-│   ├── 007-traslados/
-│   ├── 008-trazabilidad/
-│   └── 009-reportes/
-├── tests/
-├── .env.example
-├── .gitignore
-└── README.md
+├── evidencias/                   # Evidencias del desarrollo
+├── frontend/                     # Interfaz de usuario con React
+├── tests/                        # Pruebas del software
+├── .env.example                  # Plantilla de variables de entorno
+├── .gitignore                    # Archivos excluidos de Git
+├── INSTALLATION.md               # Guía de instalación
+└── README.md                     # Documentación principal
 ```
 
 ### 4.1. Función de las carpetas principales
@@ -85,7 +96,7 @@ YLV/
 | `database/` | Modelos entidad-relación y relacional, diccionario de datos, scripts SQL y futuras migraciones. | Facilita el diseño, mantenimiento y evolución de la persistencia. |
 | `docs/` | Análisis, diseño y planificación general. | Proporciona una fuente común de información para el equipo. |
 | `specs/` | Especificaciones individuales de cada módulo. | Permite implementar y verificar funcionalidades a partir de requisitos claros. |
-| `.specify/` | Principios y normas de desarrollo. | Mantiene criterios comunes de calidad y organización. |
+| `.kiro/` | Principios y normas de desarrollo. | Mantiene criterios comunes de calidad y organización. |
 | `decisions/` | Decisiones técnicas, justificaciones y aclaraciones pendientes. | Conserva el contexto de las decisiones y evita suposiciones no aprobadas. |
 | `tests/` | Pruebas unitarias, de integración, funcionales y de aceptación. | Permite comprobar el cumplimiento de las especificaciones. |
 | `evidencias/` | Capturas, resultados de pruebas y registros de avances. | Facilita demostrar el trabajo realizado. |
@@ -177,7 +188,7 @@ El préstamo debe registrar quién entrega, quién recibe, quién autoriza y las
 
 ## 6. Metodología Spec-Driven Development (SDD)
 
-SDD consiste en definir y revisar las especificaciones antes de implementar las funcionalidades. La estructura `.specify/` está inspirada en Spec Kit; no implica que dicha herramienta esté instalada.
+SDD consiste en definir y revisar las especificaciones antes de implementar las funcionalidades. La metodología SDD se organiza mediante Kiro, utilizando Steering, Requirements, Design, Tasks y Agent Hooks.
 
 ```mermaid
 flowchart TD
@@ -207,7 +218,7 @@ flowchart TD
 | `README.md` | Presentación y guía de navegación del proyecto. Las instrucciones de ejecución se añadirán cuando exista una aplicación ejecutable. |
 | `.gitignore` | Excluye dependencias, archivos temporales y configuraciones sensibles. |
 | `.env.example` | Plantilla de variables de entorno sin secretos reales. |
-| `.specify/memory/constitution.md` | Principios y normas del proyecto. |
+| `.kiro/steering/` | Principios y normas del proyecto. |
 | `decisions/clarifications.md` | Preguntas y aclaraciones pendientes. |
 | `decisions/technical-decisions.md` | Decisiones técnicas y sus justificaciones. |
 | `.gitkeep` | Archivo convencional para conservar carpetas vacías en Git. |
