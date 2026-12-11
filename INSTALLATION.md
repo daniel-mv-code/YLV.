@@ -1,173 +1,56 @@
-# YLV — Guía de instalación y dependencias
+# YLV / TraceLab — integración
 
-## 1. Propósito
+Proyecto principal YLV con frontend React/TypeScript, backend FastAPI y PostgreSQL. Se conserva `.git` y la documentación SDD en `.kiro`, `docs`, `database` y `decisions`. La documentación original está en README-SDD.md.
 
-Unificar el entorno de desarrollo del equipo YLV. El proyecto utiliza Spec-Driven Development (SDD), un monorepositorio, React, FastAPI y PostgreSQL. SDD no sustituye los gestores de dependencias.
+## Instalación en Windows (PowerShell)
 
-> Estado: preparación y diseño. Los manifiestos y archivos de bloqueo descritos son objetivos de configuración; los comandos de instalación de dependencias requieren que dichos archivos existan. Las librerías adicionales quedan sujetas a aprobación del plan técnico.
+Requisitos: Python 3.11 o 3.12, Node 22, PostgreSQL y Git. En pgAdmin crea una base **nueva y vacía** llamada `ylv` (Query Tool sobre postgres: `CREATE DATABASE ylv;`). No ejecutes database/schema.sql ni seed.sql: corresponden al diseño previo incompatible. El esquema operativo se crea desde los modelos SQLAlchemy con init_db.py.
 
-## 2. Prerrequisitos
-
-| Herramienta | Versión propuesta | Responsable |
-|---|---|---|
-| [Visual Studio Code](https://code.visualstudio.com/) | Estable | Todos |
-| [Git](https://git-scm.com/downloads) | Estable | Todos |
-| [Node.js y npm](https://nodejs.org/) | Node 24 LTS | Isabela |
-| [Python](https://www.python.org/downloads/) | 3.12 | Elías y Mora |
-| [PostgreSQL](https://www.postgresql.org/download/) | 17 | Elías y Mora |
-| [pgAdmin 4](https://www.pgadmin.org/download/) | Estable | Elías y Mora |
-| [UV](https://docs.astral.sh/uv/getting-started/installation/) | Estable | Elías y Mora (propuesto) |
-| [Postman](https://www.postman.com/downloads/) | Opcional | Todos |
-| Kiro | Según instalación del equipo | Equipo |
-
-Instalar únicamente las herramientas necesarias para cada rol. En equipos compartidos, respetar los permisos institucionales. Verificar las instalaciones en PowerShell:
-
-```powershell
-git --version
-code --version
-node --version
-npm --version
-python --version
-uv --version
-psql --version
-```
-
-Ejecutar solo las comprobaciones correspondientes al rol. Si `psql` no se reconoce, revisar el PATH o utilizar pgAdmin.
-
-## 3. Clonar el repositorio
-
-Aceptar la invitación de GitHub antes de trabajar.
-
-```powershell
-cd "$HOME\Documents"
-git clone https://github.com/daniel-mv-code/YLV..git YLV
-cd YLV
-code .
-```
-
-| Integrante | Rama |
-|---|---|
-| Isabela | `design/frontend` |
-| Elías | `design/backend` |
-| Mora | `docs/analisis-sdd` |
-
-```powershell
-git fetch origin
-git switch design/frontend
-```
-
-Sustituir la rama por la correspondiente al integrante. Integrar primero la estructura común en `develop` mediante Pull Request y actualizar las ramas de trabajo de forma coordinada.
-
-## 4. Archivos de dependencias
-
-| Archivo | Función |
-|---|---|
-| `frontend/package.json` | Dependencias y scripts JavaScript |
-| `frontend/package-lock.json` | Versiones exactas resueltas por npm |
-| `backend/pyproject.toml` | Configuración y dependencias Python |
-| `backend/uv.lock` | Versiones exactas resueltas por UV |
-| `backend/.python-version` | Versión Python del proyecto |
-| `.env.example` | Plantilla de configuración sin secretos |
-| `.gitignore` | Exclusiones de archivos locales |
-
-## 5. Backend — FastAPI y UV
-
-UV es la alternativa propuesta a `pip install -r requirements.txt`. Para instalar UV en Windows, se puede usar:
-
-```powershell
-winget install --id astral-sh.uv -e
-```
-
-Reabrir la terminal y comprobar `uv --version`. Si winget no está disponible, consultar la guía oficial enlazada arriba.
-
-### Configuración propuesta de `backend/pyproject.toml`
-
-```toml
-[project]
-name = "ylv-backend"
-version = "0.1.0"
-description = "API REST del sistema YLV"
-requires-python = ">=3.12,<3.13"
-dependencies = [
-    "fastapi",
-    "uvicorn[standard]",
-    "sqlalchemy",
-    "alembic",
-    "psycopg[binary]",
-    "pydantic-settings",
-    "python-dotenv"
-]
-
-[dependency-groups]
-dev = ["pytest", "httpx", "ruff"]
-```
-
-| Dependencia | Función |
-|---|---|
-| FastAPI | API REST |
-| Uvicorn | Servidor ASGI |
-| SQLAlchemy | ORM y acceso a datos |
-| Alembic | Migraciones |
-| Psycopg | Conexión PostgreSQL |
-| Pydantic Settings / Python Dotenv | Configuración de entorno |
-| Pytest / HTTPX | Pruebas |
-| Ruff | Calidad y formato de código |
-
-### Inicialización (solo responsable, tras aprobar el plan)
-
-Crear el manifiesto anterior en `backend/` sin sobrescribir archivos existentes. Desde la raíz:
+Terminal 1, desde YLV:
 
 ```powershell
 cd backend
-uv python pin 3.12
-uv lock
-uv sync --locked
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
+notepad .env
 ```
 
-Publicar `pyproject.toml`, `uv.lock` y `.python-version`. No publicar `.venv/`.
-
-### Instalación para compañeros (después de publicar los archivos)
+En `.env` cambia CAMBIAR por la contraseña de PostgreSQL y SECRET_KEY por la clave generada. Si la contraseña contiene caracteres especiales, codifícala para URL. Luego:
 
 ```powershell
-cd backend
-uv sync --locked
-uv run python --version
+.\.venv\Scripts\python.exe init_db.py
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --port 8000
 ```
 
-## 6. Frontend — React y npm
+El inicializador solicita una contraseña de mínimo 8 caracteres para cada cuenta demo. Guarda esas contraseñas de forma privada. Usuarios: admin@sena.edu.co, acopio@sena.edu.co, instructor@sena.edu.co, almacen@sena.edu.co. Nombres: María Rodríguez, Carlos Gómez, Andrés Peña, Diana Torres. En los formularios que piden nombres de usuarios escribe exactamente el nombre registrado. API: http://localhost:8000/docs.
 
-Dependencias propuestas: React, React DOM, React Router, Axios, Vite, TypeScript, ESLint, Prettier y Vitest.
-
-El responsable del frontend deberá inicializar React con Vite tras aprobar el plan técnico, respetando los archivos existentes. `package.json` define las dependencias; `npm install` genera o actualiza `package-lock.json`. Ambos deben publicarse.
-
-Cuando los manifiestos estén disponibles, desde la raíz del repositorio:
+Terminal 2, desde YLV:
 
 ```powershell
 cd frontend
+Copy-Item .env.example .env
 npm ci
+npm run dev -- --port 5173 --strictPort
 ```
 
-`npm ci` instala las versiones del archivo de bloqueo. No publicar `node_modules/`. Los comandos de ejecución, como `npm run dev`, estarán disponibles cuando el proyecto y sus scripts estén implementados.
+Abre http://localhost:5173 e inicia sesión. Inventario empieza vacío. Registra un equipo y un material de consumo.
 
-## 7. Base de datos
+## Verificación pendiente en entorno real
 
-Instalar PostgreSQL y pgAdmin. La base de datos YLV fue creada en PostgreSQL 17 con 12 tablas. El archivo `database/schema.sql` contiene la estructura exportada. Los scripts `database/seed.sql` y `database/tests.sql` están pendientes de completar y verificar. No ejecutar scripts ni migraciones hasta aprobar el modelo y confirmar la conexión a una base de desarrollo. No compartir contraseñas reales en GitHub.
+1. Iniciar sesión como admin; verificar que contraseña incorrecta falla.
+2. Registrar un equipo con 10 unidades; ingresar 2; verificar 12.
+3. Prestar 2 a Andrés Peña, autorizador María Rodríguez; comprobar disponibilidad 10; devolver en buen estado y comprobar 12.
+4. Registrar material de consumo, consumir una parte y verificar saldo. Trasladar un elemento sin préstamos pendientes.
+5. Revisar trazabilidad, reportes, ubicaciones y configuración; recargar página y reiniciar API para comprobar persistencia.
+6. Crear usuario, desactivarlo y verificar acceso denegado. Probar permisos de instructor.
+7. Ejecutar `npm run build` desde frontend. Consultar tablas en pgAdmin.
 
-## 8. SDD con Kiro
+## Decisiones y limitaciones
 
-Abrir la raíz del repositorio en Kiro. Revisar `.kiro/steering/` y `.kiro/specs/`. Aprobar requirements, design y tasks antes de implementar. Configurar hooks desde la interfaz siguiendo `.kiro/hooks/README.md`. No se ha verificado Kiro en ejecución.
+Se agregó un adaptador `/ui` que usa los modelos existentes, JWT y permisos; la interfaz ya no utiliza inventario simulado. El esquema de diseño se conserva como referencia, no como migración ejecutable. Los endpoints originales se mantienen por compatibilidad, pero no están reconciliados totalmente con el adaptador (en especial préstamos por cantidad); no mezclar escrituras por ambas interfaces. La UI supone una ubicación activa por código. Los nombres de usuarios deben existir. La fecha de ciertos movimientos se asigna en el servidor. No se verificó la compilación completa ni la ejecución con PostgreSQL en este entorno: faltan dependencias y caché npm. No es una entrega certificada para producción.
 
-## 9. Seguridad y control de versiones
+## GitHub (después de las pruebas)
 
-Publicar manifiestos y archivos de bloqueo, documentación y plantillas de configuración. Excluir `.env`, credenciales, `.venv/`, `node_modules/`, archivos temporales y claves privadas. Revisar `git status` antes de cada commit. En computadores compartidos, cerrar la sesión personal cuando termine el trabajo.
-
-## 10. Lista de comprobación
-
-- [ ] Prerrequisitos instalados según el rol.
-- [ ] Invitación aceptada y repositorio clonado.
-- [ ] Rama de trabajo seleccionada y actualizada.
-- [ ] Plan técnico aprobado.
-- [ ] Manifiestos y archivos de bloqueo publicados.
-- [ ] Dependencias instaladas con `uv sync --locked` o `npm ci`.
-- [ ] Configuración local sin secretos publicados.
-- [ ] Pruebas de funcionamiento cuando exista la implementación.
+Desde YLV: `git status`, `git remote -v`, `git branch --show-current`. Conserva el historial y verifica el remoto antes de publicar. Crea rama `git switch -c feat/integracion-tracelab`, revisa `git add .` y `git diff --cached --stat`, luego `git commit -m "feat: integrar frontend backend y base de datos"` y `git push -u origin feat/integracion-tracelab`. Abre un Pull Request hacia la rama acordada por el equipo. No subas `.env` ni contraseñas.
